@@ -13,6 +13,16 @@
       Scrollable="True"
       Loaded="Page_Loaded">
     <StackPanel Margin="0,0,14,14">
+<Border Background="#1A1A26" BorderBrush="#9D4EDD" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,16">
+    <StackPanel>
+        <TextBlock Text="1-CLICK BOOST (PERFIS DE DESEMPENHO)" FontWeight="Bold" Foreground="#00F5D4" Margin="0,0,0,8"/>
+        <UniformGrid Columns="3">
+            <Button Content="⚡ Competitivo (240 FPS)" Click="OnCompetitiveClick" Margin="0,0,6,0" Background="#241B35" Foreground="White"/>
+            <Button Content="✨ Qualidade Ultra" Click="OnQualityClick" Margin="3,0,3,0" Background="#1B2A35" Foreground="White"/>
+            <Button Content="🔋 Poupança (60 FPS)" Click="OnPowerSaverClick" Margin="6,0,0,0" Background="#1E262C" Foreground="White"/>
+        </UniformGrid>
+    </StackPanel>
+</Border>
         <TextBlock Margin="0,0,0,16" Text="{x:Static resources:Strings.Menu_FastFlags_Description}" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 
         <ui:InfoBar Padding="8" Style="{StaticResource HyperlinkInfoBarStyle}" Title="{x:Static resources:Strings.Common_Warning}" Message="{x:Static resources:Strings.Menu_FastFlags_EditorInfo}" Severity="Warning" IsOpen="True" IsClosable="False">
