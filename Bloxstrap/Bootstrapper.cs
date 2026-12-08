@@ -1,4 +1,4 @@
-﻿// To debug the automatic updater:
+// To debug the automatic updater:
 // - Uncomment the definition below
 // - Publish the executable
 // - Launch the executable (click no when it asks you to upgrade)
@@ -26,6 +26,7 @@ using System.Web;
 using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Shell;
+using System.Threading;
 
 namespace Bloxstrap
 {
@@ -72,6 +73,7 @@ namespace Bloxstrap
         private bool _noConnection = false;
 
         private AsyncMutex? _mutex;
+        private static System.Threading.Mutex? _multiInstanceMutex;
 
         private int _appPid = 0;
         private IntPtr _appWindowHandle = IntPtr.Zero;
@@ -851,7 +853,7 @@ namespace Bloxstrap
                         Thread.Sleep(integration.Delay);
                 }
             }
-
+            UnlockMultiInstance();
             // v2.2.0 - byfron will trip if we keep a process handle open for over a minute, so we're doing this now
             try
             {
@@ -976,7 +978,17 @@ namespace Bloxstrap
 
             return false;
         }
-
+        private void UnlockMultiInstance()
+        {
+            try
+            {
+                _multiInstanceMutex = new System.Threading.Mutex(true, "ROBLOX_singletonMutex");
+            }
+            catch
+            {
+                // Ignora caso o mutex já esteja ativo noutra instância do launcher
+            }
+        }
         public void Cancel()
         {
             const string LOG_IDENT = "Bootstrapper::Cancel";
