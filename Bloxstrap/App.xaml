@@ -13,6 +13,14 @@
                 <ui:ControlsDictionary />
                 <ResourceDictionary x:Name="CustomTheme" Source="UI/Style/Dark.xaml" /> <!-- NOTE: WpfUiWindow::ApplyTheme relies on this order. If you plan to change the order, please update the index in the function. -->
                 <ResourceDictionary x:Name="Default" Source="UI/Style/Default.xaml" />
+<!-- Acentos Cyberpunk (Roxo Néon e Ciano) -->
+<Color x:Key="CyberPurple">#9D4EDD</Color>
+<Color x:Key="CyberCyan">#00F5D4</Color>
+<Color x:Key="DarkGlassBg">#12121A</Color>
+
+<SolidColorBrush x:Key="SystemAccentColorPrimaryBrush" Color="{StaticResource CyberPurple}" />
+<SolidColorBrush x:Key="SystemAccentColorSecondaryBrush" Color="{StaticResource CyberCyan}" />
+<SolidColorBrush x:Key="ApplicationBackgroundBrush" Color="{StaticResource DarkGlassBg}" />
             </ResourceDictionary.MergedDictionaries>
 
             <FontFamily x:Key="Rubik">pack://application:,,,/Resources/Fonts/#Rubik Light</FontFamily>
