@@ -66,5 +66,13 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private void ValidateInt32(object sender, TextCompositionEventArgs e) => e.Handled = e.Text != "-" && !Int32.TryParse(e.Text, out int _);
         
         private void ValidateUInt32(object sender, TextCompositionEventArgs e) => e.Handled = !UInt32.TryParse(e.Text, out uint _);
+        private void OnCompetitiveClick(object sender, System.Windows.RoutedEventArgs e)
+    => Bloxstrap.Models.PerformancePresets.ApplyPreset("Competitive");
+
+private void OnQualityClick(object sender, System.Windows.RoutedEventArgs e)
+    => Bloxstrap.Models.PerformancePresets.ApplyPreset("Quality");
+
+private void OnPowerSaverClick(object sender, System.Windows.RoutedEventArgs e)
+    => Bloxstrap.Models.PerformancePresets.ApplyPreset("PowerSaver");
     }
 }
